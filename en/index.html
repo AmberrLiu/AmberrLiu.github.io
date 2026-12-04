@@ -296,7 +296,9 @@ const DATA = {
     ],
     chips: ["多模态大模型", "电商领域模型", "后训练 · SFT / RL", "多模态理解", "LLM × 推荐", "计算机视觉"],
     news: [
+      { date: "2026.12", t: "零售领域多模态大模型技术报告即将发布于 arXiv。" },
       { date: "2026.11", t: "零售领域多模态大模型 4.0 系列（MoE + 稠密多尺寸）发布，电商评测全面超越业界旗舰模型，已成为零售 VLM 主力模型。" },
+      { date: "2026.11", t: "提出 CoT-Factory，为 Agent 轨迹合成缺失的推理过程，用于提升模型的推理与 Agentic 能力，论文发布于 arXiv。" },
       { date: "2026.10", t: "提出多教师在线蒸馏合版方法（跨教师协同守护），把多个业务专家模型的能力合入同一模型，论文发布于 arXiv。" },
       { date: "2026.05", t: "发布电商多模态评测基准 OxyEcomBench，覆盖电商生态多类核心任务，论文发布于 arXiv。" },
       { date: "2025.09", t: "零售领域多模态大模型首个版本在京东 JDD 大会正式对外发布。" },
@@ -313,7 +315,8 @@ const DATA = {
           "从 0 到 1 主导零售领域多模态大模型的研发与落地，带领团队完成从 1.0 到 4.0 的四代模型迭代，覆盖从轻量小模型到 MoE 的多个规格",
           "负责数据、训练、评测与服务化全链路：中训练 → 多轮 SFT + RL → 在线策略蒸馏；自建覆盖通用、电商领域与实际场景的三层评测体系",
           "电商评测全面超过业界旗舰模型，最小规格即可超过外部对比模型",
-          "模型已成为零售 VLM 主力，在搜推、审核风控、商家素材、AIGC、本地生活等多个业务域规模化落地"
+          "模型已成为零售 VLM 主力，在搜推、审核风控、商家素材、AIGC、本地生活等多个业务域规模化落地",
+          "相关工作发布 3 篇 arXiv 论文（多教师在线蒸馏、OxyEcomBench、CoT-Factory），模型技术报告即将发布"
         ] },
       { when: "2021.06 – 2025.01", org: "快手总部，北京", role: "MMU 多媒体理解部（内容理解中台）· 多模态理解算法工程师",
         bullets: [
@@ -330,14 +333,14 @@ const DATA = {
         title: "零售领域多模态大模型", role: "负责人 · 2025.05 – 至今",
         goal: "通用多模态模型在电商细粒度理解、图文一致性与领域知识上存在短板，闭源 API 成本高且不可控。目标是打造零售领域的主力多模态模型：以更小的参数量在电商任务上超过业界旗舰模型，并以统一服务支撑全零售业务。",
         work: [
-          "数据：构建电商 + 通用的大规模训练数据体系，引入思维链反向合成等数据构造方法",
+          "数据：构建电商 + 通用的大规模训练数据体系；提出 CoT-Factory，为 Agent 轨迹反向合成缺失的推理过程（论文发布于 arXiv）",
           "训练：电商原生预训练 / 中训练 → 多轮 SFT + RL（拒绝采样）→ 在线策略蒸馏，配套自研训练框架，形成稠密与 MoE 多规格模型",
           "多教师合版：提出跨教师协同守护的多教师在线蒸馏方法，化解多个业务专家模型合版时的能力冲突，把商品理解、素材质检、风控合规等能力汇聚到同一模型",
           "评测：发布电商多模态评测基准 OxyEcomBench，并建立三层评测体系（通用能力 / 电商领域 / 实际场景，含电商 Agentic），与业务验收指标打通",
           "效果：各规格在电商评测上均超过业界旗舰模型，同时保持通用能力不降",
           "落地：AI 图搜经线上 AB 验证转化提升并全量上线，质检、机审、主图巡检、AIGC 生图等场景规模化落地；支持业务基于模型继续 SFT / RL 后训练，形成「基础模型 + 业务后训练」的落地模式"
         ],
-        tags: ["多模态大模型", "电商领域", "SFT + RL", "多教师在线蒸馏", "OxyEcomBench", "MaaS"] },
+        tags: ["多模态大模型", "电商领域", "SFT + RL", "多教师在线蒸馏", "CoT-Factory", "OxyEcomBench", "MaaS"] },
       { venue: "快手 · 2024", scene: "广告推荐、短视频推荐", stack: "LLM · 指令微调",
         title: "基于大语言模型的跨域用户理解", role: "主 R（项目负责人）· 2024.03 – 2024.08",
         goal: "利用大语言模型的推理能力，对行为稀疏的低活用户做消费能力画像，并转化为商业化指标增长。",
@@ -381,7 +384,9 @@ const DATA = {
     ],
     chips: ["Multimodal LLM", "E-commerce Domain Model", "Post-training · SFT / RL", "Multimodal Understanding", "LLM × RecSys", "Computer Vision"],
     news: [
+      { date: "Dec 2026", t: "Technical report of the retail multimodal foundation model coming soon on arXiv." },
       { date: "Nov 2026", t: "Released the 4.0 family of the retail multimodal foundation model (MoE + dense sizes), outperforming frontier models on e-commerce evaluation; now the primary VLM at JD Retail." },
+      { date: "Nov 2026", t: "Proposed CoT-Factory, which synthesizes the missing reasoning in agent trajectories to strengthen reasoning and agentic ability; paper on arXiv." },
       { date: "Oct 2026", t: "Proposed Cross-Teacher Guarding for multi-teacher on-policy distillation, merging multiple business-expert models into one; paper on arXiv." },
       { date: "May 2026", t: "Released OxyEcomBench, a multimodal benchmark spanning core tasks across the e-commerce ecosystem; paper on arXiv." },
       { date: "Sep 2025", t: "First version of the retail multimodal foundation model publicly launched at JD Discovery (JDD) Conference." },
@@ -398,7 +403,8 @@ const DATA = {
           "Lead the retail multimodal foundation model from scratch through four model generations (1.0 → 4.0), covering sizes from lightweight models to MoE",
           "Own the full pipeline — data, training, evaluation and serving: mid-training → multi-round SFT + RL → on-policy distillation; built a three-tier evaluation suite spanning general, e-commerce and real-scenario tasks",
           "Outperforms frontier models on e-commerce evaluation; even the smallest size beats external baselines",
-          "Became the primary VLM at JD Retail, deployed at scale across search & rec, moderation & risk, merchant assets, AIGC and local services"
+          "Became the primary VLM at JD Retail, deployed at scale across search & rec, moderation & risk, merchant assets, AIGC and local services",
+          "Published 3 arXiv papers (multi-teacher on-policy distillation, OxyEcomBench, CoT-Factory); technical report coming soon"
         ] },
       { when: "Jun 2021 – Jan 2025", org: "Kuaishou Headquarters, Beijing", role: "MMU Multimedia Understanding (Content Understanding Platform) · Multimodal Understanding Algorithm Engineer",
         bullets: [
@@ -415,14 +421,14 @@ const DATA = {
         title: "Retail-domain Multimodal Foundation Model", role: "Head · May 2025 – Present",
         goal: "General-purpose multimodal models fall short on fine-grained e-commerce perception, image-text consistency and domain knowledge, while closed APIs are costly and hard to control. The goal: a primary retail multimodal model that beats frontier models on e-commerce tasks with far fewer parameters and serves all of JD Retail through one platform.",
         work: [
-          "Data: built a large-scale e-commerce + general training corpus with methods such as reverse chain-of-thought synthesis",
+          "Data: built a large-scale e-commerce + general training corpus; proposed CoT-Factory to synthesize the missing reasoning in agent trajectories (paper on arXiv)",
           "Training: e-commerce-native pre-training / mid-training → multi-round SFT + RL with rejection sampling → on-policy distillation, on an in-house training framework, yielding dense and MoE models",
           "Model merging: proposed Cross-Teacher Guarding for multi-teacher on-policy distillation, resolving capability conflicts when merging business-expert teachers so that product understanding, asset QC and compliance live in one model",
           "Evaluation: released the OxyEcomBench e-commerce multimodal benchmark and built a three-tier suite (general / e-commerce domain / real scenarios, incl. e-commerce agentic tasks) aligned with business acceptance metrics",
           "Results: every size outperforms frontier models on e-commerce evaluation without regressing general ability",
           "Impact: fully launched in AI image search after online A/B confirmed conversion gains; scaled across quality inspection, moderation, main-image auditing and AIGC generation; business teams further post-train it with SFT / RL, establishing a foundation-model + business post-training paradigm"
         ],
-        tags: ["Multimodal LLM", "E-commerce", "SFT + RL", "Multi-teacher Distillation", "OxyEcomBench", "MaaS"] },
+        tags: ["Multimodal LLM", "E-commerce", "SFT + RL", "Multi-teacher Distillation", "CoT-Factory", "OxyEcomBench", "MaaS"] },
       { venue: "Kuaishou · 2024", scene: "Ads & short-video recommendation", stack: "LLM · Instruction tuning",
         title: "Cross-domain User Understanding with Large Language Models", role: "Project Owner · Mar 2024 – Aug 2024",
         goal: "Use LLM reasoning to profile the spending capacity of low-activity users with sparse behavior, and turn it into monetization gains.",
