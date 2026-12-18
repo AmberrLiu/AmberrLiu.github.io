@@ -155,6 +155,36 @@
   .news li.hl strong { color: var(--accent); }
   .news .links a { margin-left: 8px; font-size: 13.5px; white-space: nowrap; }
 
+  /* publications */
+  .pubnote { font-size: 13px; color: var(--fg-faint); margin: -8px 0 4px; }
+  .pub {
+    display: grid; grid-template-columns: 200px 1fr; gap: 20px;
+    padding: 16px 0; border-bottom: 1px dashed var(--line);
+  }
+  .pub:last-child { border-bottom: none; }
+  .pthumb {
+    position: relative; align-self: start; height: 118px;
+    border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pthumb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .pthumb .pvenue {
+    position: absolute; top: 0; left: 0; background: var(--venue); color: #fff;
+    font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-bottom-right-radius: 8px;
+  }
+  .pthumb .pvenue.top { background: #c2410c; }
+  html[data-theme="dark"] .pthumb .pvenue { color: #10141b; }
+  html[data-theme="dark"] .pthumb .pvenue.top { background: #fb923c; }
+  .pub h3 { margin: 0 0 4px; font-size: 15.5px; line-height: 1.5; }
+  .pub h3 a { color: var(--fg); }
+  .pub h3 a:hover { color: var(--accent); }
+  .pub .pauth { font-size: 13.5px; color: var(--fg-soft); line-height: 1.6; }
+  .pub .pauth b { color: var(--fg); }
+  .pub .ptldr { font-size: 14px; color: var(--fg-soft); margin: 6px 0 0; }
+  .pub .plinks { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pub .plinks a { font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+  .pub .plinks a:hover { border-color: var(--accent); text-decoration: none; }
+
   /* project cards */
   .proj {
     display: grid; grid-template-columns: 210px 1fr; gap: 22px;
@@ -196,7 +226,8 @@
     .shell { grid-template-columns: 1fr; gap: 34px; padding: 30px 20px 70px; }
     .side { position: static; }
     .navlinks { display: none; }
-    .proj { grid-template-columns: 1fr; gap: 12px; }
+    .proj, .pub { grid-template-columns: 1fr; gap: 12px; }
+    .pthumb { max-width: 320px; height: 150px; }
     .pbox { max-width: 260px; }
     .plainlist > li { grid-template-columns: 1fr; gap: 2px; }
     .when { order: 2; }
@@ -210,10 +241,10 @@
     <span class="brand" data-t="brand">Ximan Liu</span>
     <nav class="navlinks">
       <a href="#about" data-t="nav.about">About</a>
-      <a href="#education" data-t="nav.edu">Education</a>
+      <a href="#publications" data-t="nav.pubs">Publications</a>
       <a href="#experience" data-t="nav.exp">Experience</a>
       <a href="#projects" data-t="nav.proj">Projects</a>
-      <a href="#skills" data-t="nav.skills">Skills</a>
+      <a href="#education" data-t="nav.edu">Education</a>
     </nav>
     <a class="btn btn-lang" id="langLink" href="/en/">English</a>
     <button class="btn" id="themeBtn" aria-label="Toggle theme">◐</button>
@@ -234,6 +265,7 @@
       <li><span class="ico">⚲</span><span data-t="location">Beijing, China</span></li>
     </ul>
     <div class="side-actions">
+      <a class="btn" href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer" data-t="report">Tech Report</a>
       <a class="btn" id="cvLink" href="#" data-t="cv">CV on request</a>
     </div>
   </aside>
@@ -250,9 +282,10 @@
       <ul class="news" id="newsList"></ul>
     </section>
 
-    <section id="education">
-      <h2>📖 <span data-t="h.edu">Education</span></h2>
-      <ul class="plainlist" id="eduList"></ul>
+    <section id="publications">
+      <h2>📄 <span data-t="h.pubs">Publications</span></h2>
+      <p class="pubnote" data-t="pubNote"></p>
+      <div id="pubList"></div>
     </section>
 
     <section id="experience">
@@ -263,6 +296,11 @@
     <section id="projects">
       <h2>📝 <span data-t="h.proj">Selected Projects</span></h2>
       <div id="projList"></div>
+    </section>
+
+    <section id="education">
+      <h2>📖 <span data-t="h.edu">Education</span></h2>
+      <ul class="plainlist" id="eduList"></ul>
     </section>
 
     <section id="skills">
@@ -288,12 +326,14 @@ const DATA = {
     affil: "<strong>京东零售</strong><br>零售领域多模态大模型负责人",
     location: "中国 · 北京",
     cv: "完整简历请邮件索取",
+    report: "技术报告",
     footer: "个人主页 · 2026.12 更新",
-    h: { about: "关于我", news: "亮点", edu: "教育背景", exp: "工作经历", proj: "代表项目", res: "研究经历", skills: "技能" },
-    nav: { about: "关于", edu: "教育", exp: "经历", proj: "项目", res: "研究", skills: "技能" },
+    h: { about: "关于我", news: "亮点", pubs: "论文与技术报告", edu: "教育背景", exp: "工作经历", proj: "代表项目", res: "研究经历", skills: "技能" },
+    nav: { about: "关于", pubs: "论文", edu: "教育", exp: "经历", proj: "项目", res: "研究", skills: "技能" },
+    pubNote: "* 共同一作　† 项目负责人",
     about: [
       "我是刘曦蔓，目前在<strong>京东零售</strong>担任零售自研领域多模态大模型负责人，在多模态与计算机视觉领域有 <strong>10 年以上</strong>工作经验。",
-      "在京东，我从 0 到 1 主导<strong>零售领域多模态大模型</strong>的研发与落地，负责数据、训练、评测到服务化的全链路。模型以更小的参数量在电商任务上超过业界旗舰模型，已成为零售 VLM 的主力模型，支撑搜推、内容审核与风控、商家素材、AIGC 生成、本地生活、商品理解等业务。",
+      "在京东，我从 0 到 1 主导<strong>零售领域多模态大模型</strong>的研发与落地，负责数据、训练、评测到服务化的全链路。模型以更小的参数量在电商任务上超过业界旗舰模型，已成为零售 VLM 的主力模型，支撑搜推、内容审核与风控、商家素材、AIGC 生成、本地生活、商品理解等业务。代表工作见<a href=\"#publications\">论文与技术报告</a>：JoyAI-Retail-VL 技术报告、RoadMOPD（ICLR 2027）、OxyEcomBench 与 CoT-Factory。",
       "此前我在<strong>快手 MMU 多媒体理解部（内容理解中台）</strong>带领团队，主导建设多模态短视频与用户理解体系，并把内容理解能力转化为搜广推核心指标增长；更早在<strong>阿里巴巴 / 斑马网络</strong>、<strong>海康威视</strong>从事视觉感知与视频图像算法。我在<strong>美国西北大学</strong>获得电气工程硕士学位（方向：计算机视觉），本科毕业于<strong>浙江大学竺可桢荣誉学院</strong>。",
       "欢迎就多模态大模型、领域模型后训练、多模态理解与表征学习等方向交流合作，可通过邮件联系我。"
     ],
@@ -301,13 +341,30 @@ const DATA = {
     news: [
       { date: "2026.12", hl: true, t: "🎉 <strong>RoadMOPD 被 ICLR 2027 接收！</strong>这篇论文是京东零售最新发布的 JoyAI-Retail-VL 技术报告的亮点工作之一，也是电商原生多模态方向的一次关键突破。", links: [["RoadMOPD 论文", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL 技术报告", "https://arxiv.org/abs/2612.16321"]] },
       { date: "2026.12", t: "发布京东零售电商原生多模态大模型 JoyAI-Retail-VL 技术报告。", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
-      { date: "2026.11", t: "提出 CoT-Factory 思维链合成技术，为 Agent 轨迹合成缺失的推理过程，论文发布于 arXiv。", url: "https://arxiv.org/abs/2611.37703", link: "arXiv:2611.37703" },
+      { date: "2026.12", t: "与 Infra 团队联合获京东 2026 双十一专项评优「AI 特别奖」。" },
       { date: "2026.11", t: "零售领域多模态大模型 4.0 系列（MoE + 稠密多尺寸）发布，电商评测全面超越业界旗舰模型，已成为零售 VLM 主力模型。" },
-      { date: "2026.10", t: "自研 RoadMOPD 多教师合版技术，解决多业务专家合并时的能力冲突，论文发布于 arXiv。", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
-      { date: "2026.05", t: "自研电商评测基准发布于 arXiv，覆盖电商生态多类核心任务。", url: "https://arxiv.org/abs/2605.13173", link: "arXiv:2605.13173" },
-      { date: "2025.09", t: "零售领域多模态大模型首个版本在京东 JDD 大会正式对外发布。" },
+      { date: "2026.09", t: "零售自研多模态大模型 JoyAI-OxygenVLM 4.0 亮相京东 JDD 2026 大会，连续第二年在 JDD 发布。" },
+      { date: "2025.09", t: "零售领域多模态大模型首个版本在京东 JDD 2025 大会 Oxygen 智能零售论坛正式对外发布。" },
       { date: "2024.03", t: "作为大模型侧主 R，启动并落地基于 LLM 的跨域用户理解项目，拿到商业化核心指标增长。" },
       { date: "2023.12", t: "提出业界首个面向质量画风理解的多模态连续表征，与推荐系统联合建模拿到次留显著增长。" }
+    ],
+    pubs: [
+      { id: "2612.16321", img: "joyai-retail-vl", venue: "Tech Report 2026",
+        title: "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
+        authors: "JoyAI-Retail Multimodal and AIGC Group（核心贡献者：Sule Bai*, <b>Ximan Liu*†</b>, Shi-Yu Tian, Guoqing Yang, Yong Liu, Tianrui Zhu 等）",
+        tldr: "京东零售电商原生多模态基础模型（4B / 27B / 35B-A3B）。在自建 JoyAI-Retail-VLBench（11 大类、59 个测试集）上，27B 思考与非思考模式均排名第一；三个尺寸的通用能力均优于同尺寸开源模型。" },
+      { id: "2610.13521", img: "roadmopd", venue: "ICLR 2027", top: true,
+        title: "Beyond Domain-Routed Supervision: Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
+        authors: "Shi-Yu Tian*, Yong Liu*, <b>Ximan Liu†</b>, Tianrui Zhu, Sule Bai, Xinwei Yang, Ruiqi Liu, Kun-Yang Yu, Ming Yang, Zhi Zhou, Yu-Feng Li, Yipeng Sun, Simiu Gu",
+        tldr: "RoadMOPD：让非路由教师在同一条学生轨迹上充当跨域评审，通过 token 级信用分配与预防式梯度投影缓解多教师蒸馏的梯度冲突；高冲突设置下弱势领域提升 5.6–8.8 个百分点。" },
+      { id: "2605.13173", img: "oxyecombench", venue: "arXiv 2026",
+        title: "OxyEcomBench: Benchmarking Multimodal Foundation Models across E-Commerce Ecosystems",
+        authors: "Yong Liu*, <b>Ximan Liu*†</b>, Guoqing Yang, Bing Bai, Xiaoqiang Xu, Zhen Chen, Ke Zhang, Yan Li",
+        tldr: "覆盖平台、商家、消费者三类角色的中英双语电商多模态基准：6 类能力、29 项任务、约 6,300 道专家校验题，按 P0–P3 分级难度，评测 20 个主流模型。" },
+      { id: "2611.37703", img: "cot-factory", venue: "arXiv 2026",
+        title: "CoT-Factory: Synthesizing the Missing Reasoning in Agent Trajectories",
+        authors: "Tianrui Zhu, <b>Ximan Liu</b>, Yong Liu, Sule Bai, Shi-Yu Tian, Yuji Wang, Jingqi Tian, Yipeng Sun, Simiu Gu, Yansong Tang",
+        tldr: "训练专用的思维链合成模型，从已有交互轨迹与目标动作反推缺失的推理过程，无需重放环境；Terminal-Bench 2.1 上把 Qwen3.5-4B 提升到 26.96%，接近使用原始 CoT 的上界 28.46%。" }
     ],
     education: [
       { when: "2012.09 – 2014.05", org: "美国西北大学 Northwestern University", role: "电气工程 硕士 · 方向：计算机视觉", bullets: [] },
@@ -320,7 +377,7 @@ const DATA = {
           "负责数据、训练、评测与服务化全链路：中训练 → 多轮 SFT + RL → 在线策略蒸馏；自建覆盖通用、电商领域与实际场景的三层评测体系",
           "电商评测全面超过业界旗舰模型，最小规格即可超过外部对比模型",
           "模型已成为零售 VLM 主力，在搜推、审核风控、商家素材、AIGC、本地生活等多个业务域规模化落地",
-          "相关工作发布技术报告与 3 篇核心技术论文：JoyAI-Retail-VL 技术报告、RoadMOPD（ICLR 2027）、CoT-Factory、电商评测基准"
+          "代表成果：JoyAI-Retail-VL 技术报告（共同一作、项目负责人），以及 RoadMOPD（ICLR 2027）、OxyEcomBench、CoT-Factory 三篇论文，详见「论文与技术报告」"
         ] },
       { when: "2021.06 – 2025.01", org: "快手总部，北京", role: "MMU 多媒体理解部（内容理解中台）· 多模态理解算法工程师",
         bullets: [
@@ -339,7 +396,7 @@ const DATA = {
         work: [
           "数据：构建电商 + 通用的大规模训练数据体系；提出 CoT-Factory，为 Agent 轨迹反向合成缺失的推理过程（论文发布于 arXiv）",
           "训练：电商原生预训练 / 中训练 → 多轮 SFT + RL（拒绝采样）→ 在线策略蒸馏，配套自研训练框架，形成稠密与 MoE 多规格模型",
-          "多教师合版：提出跨教师协同守护的多教师在线蒸馏方法，化解多个业务专家模型合版时的能力冲突，把商品理解、素材质检、风控合规等能力汇聚到同一模型",
+          "多教师合版：提出跨教师协同守护的多教师在线蒸馏方法 RoadMOPD（ICLR 2027），化解多个业务专家模型合版时的能力冲突，把商品理解、素材质检、风控合规等能力汇聚到同一模型",
           "评测：发布电商多模态评测基准 OxyEcomBench，并建立三层评测体系（通用能力 / 电商领域 / 实际场景，含电商 Agentic），与业务验收指标打通",
           "效果：各规格在电商评测上均超过业界旗舰模型，同时保持通用能力不降",
           "落地：AI 图搜经线上 AB 验证转化提升并全量上线，质检、机审、主图巡检、AIGC 生图等场景规模化落地；支持业务基于模型继续 SFT / RL 后训练，形成「基础模型 + 业务后训练」的落地模式"
@@ -377,12 +434,14 @@ const DATA = {
     affil: "<strong>JD Retail</strong><br>Head of Retail Multimodal Foundation Model",
     location: "Beijing, China",
     cv: "Full CV on request",
+    report: "Tech Report",
     footer: "Personal homepage · updated Dec 2026",
-    h: { about: "About Me", news: "Highlights", edu: "Education", exp: "Work Experience", proj: "Selected Projects", res: "Research Experience", skills: "Skills" },
-    nav: { about: "About", edu: "Education", exp: "Experience", proj: "Projects", res: "Research", skills: "Skills" },
+    h: { about: "About Me", news: "Highlights", pubs: "Publications & Technical Reports", edu: "Education", exp: "Work Experience", proj: "Selected Projects", res: "Research Experience", skills: "Skills" },
+    nav: { about: "About", pubs: "Publications", edu: "Education", exp: "Experience", proj: "Projects", res: "Research", skills: "Skills" },
+    pubNote: "* Equal contribution &nbsp; † Project lead",
     about: [
       "I am Ximan Liu (刘曦蔓), head of the in-house retail-domain multimodal foundation model at <strong>JD Retail</strong>, with <strong>10+ years</strong> of experience in multimodal learning and computer vision.",
-      "At JD I lead the <strong>retail-domain multimodal foundation model</strong> from scratch — data, training, evaluation and serving. With far fewer parameters it outperforms frontier models on e-commerce tasks, and it has become the primary VLM across JD Retail, powering search & recommendation, content moderation and risk control, merchant assets, AIGC generation, local services and product understanding.",
+      "At JD I lead the <strong>retail-domain multimodal foundation model</strong> from scratch — data, training, evaluation and serving. With far fewer parameters it outperforms frontier models on e-commerce tasks, and it has become the primary VLM across JD Retail, powering search & recommendation, content moderation and risk control, merchant assets, AIGC generation, local services and product understanding. See <a href=\"#publications\">Publications</a> for representative work: the JoyAI-Retail-VL technical report, RoadMOPD (ICLR 2027), OxyEcomBench and CoT-Factory.",
       "Previously I led a team at the <strong>MMU Multimedia Understanding Department of Kuaishou</strong>, building a multimodal short-video and user understanding stack and turning it into search / ads / recommendation gains. Earlier I worked on ADAS visual perception at <strong>Alibaba / Banma Network</strong> and on video-surveillance intelligence at <strong>Hikvision</strong>. I received my M.S. in Electrical Engineering (computer vision) from <strong>Northwestern University</strong> and my B.Eng. from the <strong>Chu Kochen Honors College, Zhejiang University</strong>.",
       "If you are interested in multimodal LLMs, domain post-training, multimodal understanding or representation learning, feel free to reach out by email."
     ],
@@ -390,13 +449,30 @@ const DATA = {
     news: [
       { date: "Dec 2026", hl: true, t: "🎉 <strong>RoadMOPD accepted to ICLR 2027!</strong> It is one of the highlight works behind JD Retail's newly released JoyAI-Retail-VL technical report, and a key step for e-commerce-native multimodal models.", links: [["RoadMOPD paper", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL tech report", "https://arxiv.org/abs/2612.16321"]] },
       { date: "Dec 2026", t: "Released the JoyAI-Retail-VL technical report, JD Retail's e-commerce-native multimodal foundation model.", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
-      { date: "Nov 2026", t: "Proposed CoT-Factory for synthesizing missing reasoning in agent trajectories; paper on arXiv.", url: "https://arxiv.org/abs/2611.37703", link: "arXiv:2611.37703" },
+      { date: "Dec 2026", t: "Received the JD 2026 Double 11 \"AI Special Award\", jointly with the Infra team." },
       { date: "Nov 2026", t: "Released the 4.0 family of the retail multimodal foundation model (MoE + dense sizes), outperforming frontier models on e-commerce evaluation; now the primary VLM at JD Retail." },
-      { date: "Oct 2026", t: "Proposed RoadMOPD for multi-teacher on-policy distillation; paper on arXiv.", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
-      { date: "May 2026", t: "Released the e-commerce multimodal evaluation benchmark on arXiv.", url: "https://arxiv.org/abs/2605.13173", link: "arXiv:2605.13173" },
-      { date: "Sep 2025", t: "First version of the retail multimodal foundation model publicly launched at JD Discovery (JDD) Conference." },
+      { date: "Sep 2026", t: "Presented JoyAI-OxygenVLM 4.0 at JD Discovery (JDD) 2026 — the second consecutive year of release at JDD." },
+      { date: "Sep 2025", t: "First version of the retail multimodal foundation model publicly launched at the Oxygen Smart Retail Forum, JD Discovery (JDD) 2025." },
       { date: "Mar 2024", t: "Kicked off and shipped LLM-based cross-domain user understanding as LLM-side owner, delivering growth in core monetization metrics." },
       { date: "Dec 2023", t: "Proposed the first multimodal continuous representation for video quality & style understanding in the industry; joint modeling with the recommender lifted next-day retention significantly." }
+    ],
+    pubs: [
+      { id: "2612.16321", img: "joyai-retail-vl", venue: "Tech Report 2026",
+        title: "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
+        authors: "JoyAI-Retail Multimodal and AIGC Group (core contributors: Sule Bai*, <b>Ximan Liu*†</b>, Shi-Yu Tian, Guoqing Yang, Yong Liu, Tianrui Zhu, et al.)",
+        tldr: "E-commerce-native multimodal foundation models from JD Retail (4B / 27B / 35B-A3B). On the in-house JoyAI-Retail-VLBench (11 categories, 59 test sets), the 27B model ranks first in both thinking and non-thinking modes; all three sizes beat size-matched open-weight models on general benchmarks." },
+      { id: "2610.13521", img: "roadmopd", venue: "ICLR 2027", top: true,
+        title: "Beyond Domain-Routed Supervision: Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
+        authors: "Shi-Yu Tian*, Yong Liu*, <b>Ximan Liu†</b>, Tianrui Zhu, Sule Bai, Xinwei Yang, Ruiqi Liu, Kun-Yang Yu, Ming Yang, Zhi Zhou, Yu-Feng Li, Yipeng Sun, Simiu Gu",
+        tldr: "RoadMOPD uses non-routed teachers as cross-domain critics on the same student trajectories, with agreement-guided token credit assignment and preventive gradient projection; it lifts the disadvantaged domain by 5.6–8.8 points under high conflict." },
+      { id: "2605.13173", img: "oxyecombench", venue: "arXiv 2026",
+        title: "OxyEcomBench: Benchmarking Multimodal Foundation Models across E-Commerce Ecosystems",
+        authors: "Yong Liu*, <b>Ximan Liu*†</b>, Guoqing Yang, Bing Bai, Xiaoqiang Xu, Zhen Chen, Ke Zhang, Yan Li",
+        tldr: "A bilingual e-commerce multimodal benchmark covering platform operators, merchants and customers: 6 capability aspects, 29 tasks, ~6,300 expert-verified instances with P0–P3 difficulty levels, evaluated on 20 mainstream models." },
+      { id: "2611.37703", img: "cot-factory", venue: "arXiv 2026",
+        title: "CoT-Factory: Synthesizing the Missing Reasoning in Agent Trajectories",
+        authors: "Tianrui Zhu, <b>Ximan Liu</b>, Yong Liu, Sule Bai, Shi-Yu Tian, Yuji Wang, Jingqi Tian, Yipeng Sun, Simiu Gu, Yansong Tang",
+        tldr: "Trains dedicated CoT synthesis models that reconstruct the missing reasoning from recorded histories and target actions, without replaying environments; lifts Qwen3.5-4B to 26.96% on Terminal-Bench 2.1, close to the 28.46% upper bound with original CoT." }
     ],
     education: [
       { when: "Sep 2012 – May 2014", org: "Northwestern University, USA", role: "M.S. in Electrical Engineering · Focus: Computer Vision", bullets: [] },
@@ -409,7 +485,7 @@ const DATA = {
           "Own the full pipeline — data, training, evaluation and serving: mid-training → multi-round SFT + RL → on-policy distillation; built a three-tier evaluation suite spanning general, e-commerce and real-scenario tasks",
           "Outperforms frontier models on e-commerce evaluation; even the smallest size beats external baselines",
           "Became the primary VLM at JD Retail, deployed at scale across search & rec, moderation & risk, merchant assets, AIGC and local services",
-          "Published the JoyAI-Retail-VL technical report and 3 core papers: RoadMOPD (ICLR 2027), CoT-Factory, and the e-commerce evaluation benchmark"
+          "Representative work: the JoyAI-Retail-VL technical report (co-first author, project lead) and three papers — RoadMOPD (ICLR 2027), OxyEcomBench and CoT-Factory; see Publications"
         ] },
       { when: "Jun 2021 – Jan 2025", org: "Kuaishou Headquarters, Beijing", role: "MMU Multimedia Understanding (Content Understanding Platform) · Multimodal Understanding Algorithm Engineer",
         bullets: [
@@ -428,7 +504,7 @@ const DATA = {
         work: [
           "Data: built a large-scale e-commerce + general training corpus; proposed CoT-Factory to synthesize the missing reasoning in agent trajectories (paper on arXiv)",
           "Training: e-commerce-native pre-training / mid-training → multi-round SFT + RL with rejection sampling → on-policy distillation, on an in-house training framework, yielding dense and MoE models",
-          "Model merging: proposed Cross-Teacher Guarding for multi-teacher on-policy distillation, resolving capability conflicts when merging business-expert teachers so that product understanding, asset QC and compliance live in one model",
+          "Model merging: proposed RoadMOPD (Cross-Teacher Guarding for multi-teacher on-policy distillation, ICLR 2027), resolving capability conflicts when merging business-expert teachers so that product understanding, asset QC and compliance live in one model",
           "Evaluation: released the OxyEcomBench e-commerce multimodal benchmark and built a three-tier suite (general / e-commerce domain / real scenarios, incl. e-commerce agentic tasks) aligned with business acceptance metrics",
           "Results: every size outperforms frontier models on e-commerce evaluation without regressing general ability",
           "Impact: fully launched in AI image search after online A/B confirmed conversion gains; scaled across quality inspection, moderation, main-image auditing and AIGC generation; business teams further post-train it with SFT / RL, establishing a foundation-model + business post-training paradigm"
@@ -547,6 +623,25 @@ function render(lang) {
       : "";
     const text = n.hl ? n.t : esc(n.t);
     news.append(el("li", n.hl ? "hl" : null, `<span class="date">${esc(n.date)}</span>${text}${linkHtml}`));
+  });
+
+  const pubs = document.getElementById("pubList");
+  pubs.innerHTML = "";
+  d.pubs.forEach(p => {
+    const abs = `https://arxiv.org/abs/${p.id}`;
+    const row = el("div", "pub");
+    row.append(el("div", "pthumb",
+      `<img src="/images/pubs/${p.img}.jpg" alt="" loading="lazy">` +
+      `<span class="pvenue${p.top ? " top" : ""}">${esc(p.venue)}</span>`));
+    const body = el("div");
+    body.append(el("h3", null, `<a href="${abs}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`));
+    body.append(el("div", "pauth", p.authors));
+    body.append(el("p", "ptldr", esc(p.tldr)));
+    body.append(el("div", "plinks",
+      `<a href="${abs}" target="_blank" rel="noopener noreferrer">arXiv</a>` +
+      `<a href="https://arxiv.org/pdf/${p.id}" target="_blank" rel="noopener noreferrer">PDF</a>`));
+    row.append(body);
+    pubs.append(row);
   });
 
   renderList(document.getElementById("eduList"), d.education);
