@@ -331,7 +331,7 @@ const DATA = {
     ],
     chips: ["多模态大模型", "电商领域模型", "后训练 · SFT / RL", "多模态理解", "LLM × 推荐", "计算机视觉"],
     news: [
-      { date: "2026.12", hl: true, t: "🎉 <strong>RoadMOPD 被 ICLR 2027 接收！</strong>这篇论文是京东零售最新发布的 JoyAI-Retail-VL 技术报告的亮点工作之一，也是电商原生多模态方向的一次关键突破。", links: [["RoadMOPD 论文", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL 技术报告", "https://arxiv.org/abs/2612.16321"]] },
+      { date: "2026.12", hl: true, t: "🎉 <strong>RoadMOPD 被 ICLR 2027 接收！</strong>这篇论文是京东零售最新发布的 JoyAI-Retail-VL 技术报告的亮点工作之一，也是电商原生多模态方向的一次关键突破。", links: [["RoadMOPD 论文", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL 技术报告", "https://arxiv.org/abs/2612.16321"], ["机器之心报道", "https://mp.weixin.qq.com/s/CqlkdkwNNUIW7pqn-frTsA"]] },
       { date: "2026.12", t: "发布京东零售电商原生多模态大模型 JoyAI-Retail-VL 技术报告。", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
       { date: "2026.12", t: "与 Infra 团队联合获京东 2026 双十一专项评优「AI 特别奖」。" },
       { date: "2026.11", t: "零售领域多模态大模型 4.0 系列（MoE + 稠密多尺寸）发布，电商评测全面超越业界旗舰模型，已成为零售 VLM 主力模型。" },
@@ -342,10 +342,12 @@ const DATA = {
     ],
     pubs: [
       { id: "2612.16321", img: "joyai-retail-vl", venue: "Tech Report 2026",
+        extra: [["AI-PaperDaily 解读", "https://mp.weixin.qq.com/s/bZY4m04iUyRvysM-MGaTqg"]],
         title: "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
         authors: "JoyAI-Retail Multimodal and AIGC Group（核心贡献者：Sule Bai*, <b>Ximan Liu*†</b>, Shi-Yu Tian, Guoqing Yang, Yong Liu, Tianrui Zhu 等）",
         tldr: "京东零售电商原生多模态基础模型（4B / 27B / 35B-A3B）。在自建 JoyAI-Retail-VLBench（11 大类、59 个测试集）上，27B 思考与非思考模式均排名第一；三个尺寸的通用能力均优于同尺寸开源模型。" },
       { id: "2610.13521", img: "roadmopd", venue: "ICLR 2027", top: true,
+        extra: [["Code", "https://github.com/jokersio-tsy/RoadMOPD"], ["机器之心报道", "https://mp.weixin.qq.com/s/CqlkdkwNNUIW7pqn-frTsA"]],
         title: "Beyond Domain-Routed Supervision: Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
         authors: "Shi-Yu Tian*, Yong Liu*, <b>Ximan Liu†</b>, Tianrui Zhu, Sule Bai, Xinwei Yang, Ruiqi Liu, Kun-Yang Yu, Ming Yang, Zhi Zhou, Yu-Feng Li, Yipeng Sun, Simiu Gu",
         tldr: "RoadMOPD：让非路由教师在同一条学生轨迹上充当跨域评审，通过 token 级信用分配与预防式梯度投影缓解多教师蒸馏的梯度冲突；高冲突设置下弱势领域提升 5.6–8.8 个百分点。" },
@@ -438,7 +440,7 @@ const DATA = {
     ],
     chips: ["Multimodal LLM", "E-commerce Domain Model", "Post-training · SFT / RL", "Multimodal Understanding", "LLM × RecSys", "Computer Vision"],
     news: [
-      { date: "Dec 2026", hl: true, t: "🎉 <strong>RoadMOPD accepted to ICLR 2027!</strong> It is one of the highlight works behind JD Retail's newly released JoyAI-Retail-VL technical report, and a key step for e-commerce-native multimodal models.", links: [["RoadMOPD paper", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL tech report", "https://arxiv.org/abs/2612.16321"]] },
+      { date: "Dec 2026", hl: true, t: "🎉 <strong>RoadMOPD accepted to ICLR 2027!</strong> It is one of the highlight works behind JD Retail's newly released JoyAI-Retail-VL technical report, and a key step for e-commerce-native multimodal models.", links: [["RoadMOPD paper", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL tech report", "https://arxiv.org/abs/2612.16321"], ["Synced (机器之心) coverage", "https://mp.weixin.qq.com/s/CqlkdkwNNUIW7pqn-frTsA"]] },
       { date: "Dec 2026", t: "Released the JoyAI-Retail-VL technical report, JD Retail's e-commerce-native multimodal foundation model.", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
       { date: "Dec 2026", t: "Received the JD 2026 Double 11 \"AI Special Award\", jointly with the Infra team." },
       { date: "Nov 2026", t: "Released the 4.0 family of the retail multimodal foundation model (MoE + dense sizes), outperforming frontier models on e-commerce evaluation; now the primary VLM at JD Retail." },
@@ -449,10 +451,12 @@ const DATA = {
     ],
     pubs: [
       { id: "2612.16321", img: "joyai-retail-vl", venue: "Tech Report 2026",
+        extra: [["AI-PaperDaily coverage", "https://mp.weixin.qq.com/s/bZY4m04iUyRvysM-MGaTqg"]],
         title: "JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models",
         authors: "JoyAI-Retail Multimodal and AIGC Group (core contributors: Sule Bai*, <b>Ximan Liu*†</b>, Shi-Yu Tian, Guoqing Yang, Yong Liu, Tianrui Zhu, et al.)",
         tldr: "E-commerce-native multimodal foundation models from JD Retail (4B / 27B / 35B-A3B). On the in-house JoyAI-Retail-VLBench (11 categories, 59 test sets), the 27B model ranks first in both thinking and non-thinking modes; all three sizes beat size-matched open-weight models on general benchmarks." },
       { id: "2610.13521", img: "roadmopd", venue: "ICLR 2027", top: true,
+        extra: [["Code", "https://github.com/jokersio-tsy/RoadMOPD"], ["Synced (机器之心) coverage", "https://mp.weixin.qq.com/s/CqlkdkwNNUIW7pqn-frTsA"]],
         title: "Beyond Domain-Routed Supervision: Cross-Teacher Guarding for Multi-Teacher On-Policy Distillation",
         authors: "Shi-Yu Tian*, Yong Liu*, <b>Ximan Liu†</b>, Tianrui Zhu, Sule Bai, Xinwei Yang, Ruiqi Liu, Kun-Yang Yu, Ming Yang, Zhi Zhou, Yu-Feng Li, Yipeng Sun, Simiu Gu",
         tldr: "RoadMOPD uses non-routed teachers as cross-domain critics on the same student trajectories, with agreement-guided token credit assignment and preventive gradient projection; it lifts the disadvantaged domain by 5.6–8.8 points under high conflict." },
@@ -630,7 +634,9 @@ function render(lang) {
     body.append(el("p", "ptldr", esc(p.tldr)));
     body.append(el("div", "plinks",
       `<a href="${abs}" target="_blank" rel="noopener noreferrer">arXiv</a>` +
-      `<a href="https://arxiv.org/pdf/${p.id}" target="_blank" rel="noopener noreferrer">PDF</a>`));
+      `<a href="https://arxiv.org/pdf/${p.id}" target="_blank" rel="noopener noreferrer">PDF</a>` +
+      (p.extra || []).map(([label, href]) =>
+        `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join("")));
     row.append(body);
     pubs.append(row);
   });
