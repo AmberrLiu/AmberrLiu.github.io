@@ -81,27 +81,34 @@
   /* ---------- single-column shell ---------- */
   .shell { max-width: var(--maxw); margin: 0 auto; padding: 52px 28px 90px; }
 
-  /* ---------- hero: bio on the left, photo on the right ---------- */
+  /* ---------- hero: profile card on the left, biography on the right ---------- */
   .hero {
-    display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center;
+    display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: start;
     scroll-margin-top: 74px; margin-bottom: 52px;
   }
-  .hero h1 { font-size: 34px; line-height: 1.25; margin: 0; letter-spacing: -.02em; }
-  .hero h1 .cn { font-size: 20px; font-weight: 500; color: var(--fg-soft); margin-left: 12px; letter-spacing: 0; }
-  .hero .affil { font-size: 16px; color: var(--fg-soft); margin: 6px 0 20px; }
-  .hero .affil strong { color: var(--fg); font-weight: 600; }
-  .hero p { margin: 0 0 12px; color: var(--fg-soft); }
-  .hero p strong { color: var(--fg); font-weight: 600; }
-  .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 16px; font-size: 15px; }
-  .hero-links > * + *::before { content: "/"; color: var(--line); margin: 0 12px; }
-  .hero-links .loc { color: var(--fg-faint); }
+  .profile { text-align: center; }
   .avatar-wrap {
-    width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+    width: 210px; height: 210px; margin: 0 auto 20px; border-radius: 50%; overflow: hidden;
     background: linear-gradient(145deg, #1772d0, #4f95dd);
     display: flex; align-items: center; justify-content: center;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .monogram { color: #fff; font: 600 76px/1 Georgia, "Times New Roman", serif; letter-spacing: 2px; }
+  .profile h1 { font-size: 27px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.015em; font-weight: 600; }
+  .profile h1 .cn { margin-left: 8px; }
+  .profile .role { font-size: 15.5px; line-height: 1.55; color: var(--fg-soft); margin: 0 0 10px; }
+  .profile .mail { font-size: 14.5px; color: var(--fg-soft); margin: 0 0 16px; }
+  .profile .icons { display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .profile .icons a { color: var(--accent); display: inline-flex; line-height: 1; }
+  .profile .icons a:hover { opacity: .75; text-decoration: none; }
+  .profile .icons svg { width: 30px; height: 30px; fill: currentColor; }
+  .profile .icons .cv { font-weight: 800; font-size: 24px; letter-spacing: -.02em; }
+  .bio h2 {
+    font-size: 21px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .bio p { margin: 0 0 12px; color: var(--fg-soft); }
+  .bio p strong { color: var(--fg); font-weight: 600; }
 
   /* ---------- sections ---------- */
   main { min-width: 0; }
@@ -214,10 +221,8 @@
 
   @media (max-width: 900px) {
     .shell { padding: 30px 20px 70px; }
-    .hero { grid-template-columns: 1fr; gap: 22px; }
-    .hero-photo { order: -1; }
-    .avatar-wrap { width: 150px; height: 150px; }
-    .hero h1 { font-size: 28px; }
+    .hero { grid-template-columns: 1fr; gap: 30px; }
+    .avatar-wrap { width: 170px; height: 170px; }
     .navlinks { display: none; }
     .proj, .pub { grid-template-columns: 1fr; gap: 12px; }
     .pthumb { max-width: 320px; height: 150px; }
@@ -247,23 +252,24 @@
 <div class="shell">
   <main>
     <header class="hero" id="about">
-      <div class="hero-text">
-        <h1><span data-t="name">Ximan Liu</span><span class="cn" data-t="nameCn">刘曦蔓</span></h1>
-        <p class="affil" data-t="affil"></p>
-        <div id="aboutBody"></div>
-        <div class="hero-links">
-          <a id="mailLink" href="#"><span id="mailText">email</span></a>
-          <a href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer" data-t="report">Tech Report</a>
-          <a id="cvLink" href="#" data-t="cv">CV on request</a>
-          <span class="loc" data-t="location">Beijing, China</span>
-        </div>
-        <div class="chips" id="chips"></div>
-      </div>
-      <div class="hero-photo">
+      <div class="profile">
         <div class="avatar-wrap">
           <img src="/avatar.jpg" alt="" onerror="this.remove();document.getElementById('mono').hidden=false">
           <span class="monogram" id="mono" hidden>XL</span>
         </div>
+        <h1><span data-t="name">Ximan Liu</span><span class="cn" data-t="nameCn">刘曦蔓</span></h1>
+        <p class="role"><span data-t="title"></span><br><span data-t="org"></span></p>
+        <p class="mail">E-mail: <a id="mailLink" href="#"><span id="mailText">email</span></a></p>
+        <div class="icons">
+          <a id="mailIcon" href="#" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13A1.5 1.5 0 0 1 3.5 4zm.9 2 7.6 5.9L19.6 6zM20 7.8l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.8V18h16z"/></svg></a>
+          <a href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer" title="JoyAI-Retail-VL Tech Report" aria-label="Tech Report"><svg viewBox="0 0 24 24"><path d="M5.5 2H14l6 6v12.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-17A1.5 1.5 0 0 1 5.5 2zM13 3.8V9h5.2zM7.5 12.2v1.6h9v-1.6zm0 3.4v1.6h9v-1.6zm0 3.4v1.6h6v-1.6z"/></svg></a>
+          <a id="cvLink" class="cv" href="#" title="CV (on request)" aria-label="CV">CV</a>
+        </div>
+      </div>
+      <div class="bio">
+        <h2 data-t="h.about">Biography</h2>
+        <div id="aboutBody"></div>
+        <div class="chips" id="chips"></div>
       </div>
     </header>
 
@@ -313,12 +319,13 @@ const DATA = {
     brand: "刘曦蔓",
     name: "刘曦蔓",
     nameCn: "Ximan Liu",
-    affil: "零售领域多模态大模型负责人 · <strong>京东零售</strong>",
+    title: "多模态大模型负责人",
+    org: "京东零售",
     location: "中国 · 北京",
     cv: "简历（邮件索取）",
     report: "技术报告",
     footer: "个人主页 · 2026.12 更新",
-    h: { about: "关于我", news: "亮点", pubs: "论文与技术报告", edu: "教育背景", exp: "工作经历", proj: "代表项目", res: "研究经历", skills: "技能" },
+    h: { about: "个人简介", news: "动态", pubs: "论文与技术报告", edu: "教育背景", exp: "工作经历", proj: "代表项目", res: "研究经历", skills: "技能" },
     nav: { about: "关于", pubs: "论文", edu: "教育", exp: "经历", proj: "项目", res: "研究", skills: "技能" },
     pubNote: "* 共同一作　† 项目负责人",
     about: [
@@ -422,12 +429,13 @@ const DATA = {
     brand: "Ximan Liu",
     name: "Ximan Liu",
     nameCn: "刘曦蔓",
-    affil: "Head of Retail Multimodal Foundation Model · <strong>JD Retail</strong>",
+    title: "Head of Multimodal Foundation Models",
+    org: "JD Retail",
     location: "Beijing, China",
     cv: "CV (on request)",
     report: "Tech Report",
     footer: "Personal homepage · updated Dec 2026",
-    h: { about: "About Me", news: "Highlights", pubs: "Publications & Technical Reports", edu: "Education", exp: "Work Experience", proj: "Selected Projects", res: "Research Experience", skills: "Skills" },
+    h: { about: "Biography", news: "News", pubs: "Publications & Technical Reports", edu: "Education", exp: "Work Experience", proj: "Selected Projects", res: "Research Experience", skills: "Skills" },
     nav: { about: "About", pubs: "Publications", edu: "Education", exp: "Experience", proj: "Projects", res: "Research", skills: "Skills" },
     pubNote: "* Equal contribution &nbsp; † Project lead",
     about: [
@@ -664,6 +672,7 @@ function render(lang) {
 // contact details are assembled at runtime to keep plain text out of the markup
 const mail = MAIL.join("@");
 document.getElementById("mailLink").href = "mailto:" + mail;
+document.getElementById("mailIcon").href = "mailto:" + mail;
 document.getElementById("mailText").textContent = mail;
 document.getElementById("cvLink").href =
   "mailto:" + mail + "?subject=" + encodeURIComponent("Résumé request / 简历索取");
