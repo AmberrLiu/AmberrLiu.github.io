@@ -9,9 +9,6 @@
 <meta property="og:title" content="Ximan Liu (刘曦蔓) - Homepage">
 <meta property="og:description" content="Head of retail-domain multimodal LLM at JD Retail, 10+ years in multimodal learning and computer vision. JD · Kuaishou MMU · Northwestern · Zhejiang University.">
 <meta property="og:type" content="profile">
-<link rel="alternate" hreflang="zh-Hans" href="https://amberrliu.github.io/">
-<link rel="alternate" hreflang="en" href="https://amberrliu.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://amberrliu.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232a4a8b'/><text x='50' y='70' font-size='56' font-family='Georgia,serif' fill='white' text-anchor='middle'>X</text></svg>">
 <style>
   :root {
@@ -242,7 +239,7 @@
       <a href="#projects" data-t="nav.proj">Projects</a>
       <a href="#education" data-t="nav.edu">Education</a>
     </nav>
-    <a class="btn btn-lang" id="langLink" href="/en/">English</a>
+    <a class="btn btn-lang" id="langLink" href="/en/" hidden>English</a>
     <button class="btn" id="themeBtn" aria-label="Toggle theme">◐</button>
   </div>
 </div>
@@ -434,9 +431,9 @@ const DATA = {
     nav: { about: "About", pubs: "Publications", edu: "Education", exp: "Experience", proj: "Projects", res: "Research", skills: "Skills" },
     pubNote: "* Equal contribution &nbsp; † Project lead",
     about: [
-      "I have <strong>10+ years</strong> of experience in multimodal learning and computer vision. At <strong>JD Retail</strong> I lead the <strong>retail-domain multimodal foundation model</strong> from scratch — data, training, evaluation and serving. With far fewer parameters it outperforms frontier models on e-commerce tasks and has become the primary VLM across JD Retail, powering search & rec, moderation & risk, merchant assets, AIGC and local services. See <a href=\"#publications\">Publications</a> for representative work, including the JoyAI-Retail-VL technical report and RoadMOPD (ICLR 2027).",
-      "Previously I led a team at <strong>Kuaishou MMU</strong> building the multimodal short-video and user understanding stack, and earlier worked on visual perception and video algorithms at <strong>Alibaba / Banma Network</strong> and <strong>Hikvision</strong>. I received my M.S. in Electrical Engineering (computer vision) from <strong>Northwestern University</strong> and my B.Eng. from the <strong>Chu Kochen Honors College, Zhejiang University</strong>.",
-      "Happy to connect on multimodal LLMs, domain post-training and multimodal understanding."
+      "Ximan Liu (刘曦蔓) leads the <strong>retail-domain multimodal foundation model</strong> at <strong>JD Retail</strong>, owning it end to end from scratch — data, training, evaluation and serving. With far fewer parameters, the model outperforms frontier models on e-commerce tasks and has become the primary VLM across JD Retail, powering search & rec, moderation & risk, merchant assets, AIGC and local services. Her representative work includes the JoyAI-Retail-VL technical report and RoadMOPD (ICLR 2027); see <a href=\"#publications\">Publications</a>.",
+      "She has <strong>10+ years</strong> of experience in multimodal learning and computer vision. Previously, she led a team at <strong>Kuaishou MMU</strong> building the multimodal short-video and user understanding stack, and earlier worked on visual perception and video algorithms at <strong>Alibaba / Banma Network</strong> and <strong>Hikvision</strong>. She received her M.S. in Electrical Engineering (computer vision) from <strong>Northwestern University</strong> and her B.Eng. from the <strong>Chu Kochen Honors College, Zhejiang University</strong>.",
+      "Feel free to reach out by email about multimodal LLMs, domain post-training and multimodal understanding."
     ],
     chips: ["Multimodal LLM", "E-commerce Domain Model", "Post-training · SFT / RL", "Multimodal Understanding", "LLM × RecSys", "Computer Vision"],
     news: [
@@ -679,9 +676,8 @@ document.getElementById("themeBtn").addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-// "/" serves Chinese and "/en/" serves English; both are the same file
-const path = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "");
-const lang = path.endsWith("/en") ? "en" : "zh";
+// the Chinese page is offline for now, so "/" and "/en/" both serve English
+const lang = "en";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 render(lang);
