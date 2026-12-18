@@ -17,14 +17,14 @@
   :root {
     --bg: #ffffff;
     --panel: #ffffff;
-    --fg: #23282d;
-    --fg-soft: #4f5a65;
-    --fg-faint: #8b95a1;
-    --line: #e4e7ec;
-    --accent: #2a4a8b;
-    --accent-soft: #eef2fb;
-    --venue: #2a4a8b;
-    --maxw: 1180px;
+    --fg: #1f2328;
+    --fg-soft: #474f5a;
+    --fg-faint: #8a929d;
+    --line: #e9ebef;
+    --accent: #1772d0;
+    --accent-soft: #eef5fd;
+    --venue: #1772d0;
+    --maxw: 960px;
   }
   html[data-theme="dark"] {
     --bg: #14171c;
@@ -33,9 +33,9 @@
     --fg-soft: #aab3c0;
     --fg-faint: #7b8595;
     --line: #2a2f38;
-    --accent: #7fa5f5;
-    --accent-soft: #1e2635;
-    --venue: #7fa5f5;
+    --accent: #6aaeff;
+    --accent-soft: #1c2636;
+    --venue: #6aaeff;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -81,35 +81,30 @@
   }
   .btn-lang:hover { border-color: var(--accent); }
 
-  /* ---------- two-column shell ---------- */
-  .shell {
-    max-width: var(--maxw); margin: 0 auto;
-    padding: 44px 28px 90px;
-    display: grid; grid-template-columns: 300px 1fr; gap: 56px;
-    align-items: start;
-  }
+  /* ---------- single-column shell ---------- */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 52px 28px 90px; }
 
-  /* ---------- sidebar ---------- */
-  .side { position: sticky; top: 78px; text-align: center; }
+  /* ---------- hero: bio on the left, photo on the right ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center;
+    scroll-margin-top: 74px; margin-bottom: 52px;
+  }
+  .hero h1 { font-size: 34px; line-height: 1.25; margin: 0; letter-spacing: -.02em; }
+  .hero h1 .cn { font-size: 20px; font-weight: 500; color: var(--fg-soft); margin-left: 12px; letter-spacing: 0; }
+  .hero .affil { font-size: 16px; color: var(--fg-soft); margin: 6px 0 20px; }
+  .hero .affil strong { color: var(--fg); font-weight: 600; }
+  .hero p { margin: 0 0 12px; color: var(--fg-soft); }
+  .hero p strong { color: var(--fg); font-weight: 600; }
+  .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 16px; font-size: 15px; }
+  .hero-links > * + *::before { content: "/"; color: var(--line); margin: 0 12px; }
+  .hero-links .loc { color: var(--fg-faint); }
   .avatar-wrap {
-    width: 200px; height: 200px; margin: 0 auto 20px;
-    border-radius: 50%; overflow: hidden;
-    border: 1px solid var(--line);
-    background: linear-gradient(145deg, #2a4a8b, #46699f);
+    width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(145deg, #1772d0, #4f95dd);
     display: flex; align-items: center; justify-content: center;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .monogram { color: #fff; font: 600 76px/1 Georgia, "Times New Roman", serif; letter-spacing: 2px; }
-  .side h1 { font-size: 25px; margin: 0 0 2px; letter-spacing: -.015em; }
-  .side .cn { font-size: 17px; color: var(--fg-soft); margin: 0 0 12px; }
-  .side .affil { font-size: 14px; color: var(--fg-soft); line-height: 1.6; margin: 0 0 18px; }
-  .side .affil strong { color: var(--fg); font-weight: 600; }
-  .contact { list-style: none; padding: 0; margin: 0 0 18px; font-size: 14px; }
-  .contact li { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 3px 0; color: var(--fg-soft); }
-  .contact .ico { width: 16px; flex: none; color: var(--fg-faint); }
-  .side-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .side-actions .btn { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
-  .side-actions .btn:hover { border-color: var(--accent); }
 
   /* ---------- sections ---------- */
   main { min-width: 0; }
@@ -121,8 +116,6 @@
   section p { margin: 0 0 14px; color: var(--fg-soft); }
   section p strong { color: var(--fg); font-weight: 600; }
 
-  /* about */
-  #about h2 { border: none; padding: 0; margin-bottom: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
   .chip {
     font-size: 12.5px; padding: 3px 11px; border-radius: 999px;
@@ -223,8 +216,11 @@
   }
 
   @media (max-width: 900px) {
-    .shell { grid-template-columns: 1fr; gap: 34px; padding: 30px 20px 70px; }
-    .side { position: static; }
+    .shell { padding: 30px 20px 70px; }
+    .hero { grid-template-columns: 1fr; gap: 22px; }
+    .hero-photo { order: -1; }
+    .avatar-wrap { width: 150px; height: 150px; }
+    .hero h1 { font-size: 28px; }
     .navlinks { display: none; }
     .proj, .pub { grid-template-columns: 1fr; gap: 12px; }
     .pthumb { max-width: 320px; height: 150px; }
@@ -252,59 +248,56 @@
 </div>
 
 <div class="shell">
-  <aside class="side">
-    <div class="avatar-wrap">
-      <img src="/avatar.jpg" alt="" onerror="this.remove();document.getElementById('mono').hidden=false">
-      <span class="monogram" id="mono" hidden>XL</span>
-    </div>
-    <h1 data-t="name">Ximan Liu</h1>
-    <p class="cn" data-t="nameCn">刘曦蔓</p>
-    <p class="affil" data-t="affil"></p>
-    <ul class="contact">
-      <li><span class="ico">✉</span><a id="mailLink" href="#"><span id="mailText">email</span></a></li>
-      <li><span class="ico">⚲</span><span data-t="location">Beijing, China</span></li>
-    </ul>
-    <div class="side-actions">
-      <a class="btn" href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer" data-t="report">Tech Report</a>
-      <a class="btn" id="cvLink" href="#" data-t="cv">CV on request</a>
-    </div>
-  </aside>
-
   <main>
-    <section id="about">
-      <h2><span data-t="h.about">About Me</span></h2>
-      <div id="aboutBody"></div>
-      <div class="chips" id="chips"></div>
-    </section>
+    <header class="hero" id="about">
+      <div class="hero-text">
+        <h1><span data-t="name">Ximan Liu</span><span class="cn" data-t="nameCn">刘曦蔓</span></h1>
+        <p class="affil" data-t="affil"></p>
+        <div id="aboutBody"></div>
+        <div class="hero-links">
+          <a id="mailLink" href="#"><span id="mailText">email</span></a>
+          <a href="https://arxiv.org/abs/2612.16321" target="_blank" rel="noopener noreferrer" data-t="report">Tech Report</a>
+          <a id="cvLink" href="#" data-t="cv">CV on request</a>
+          <span class="loc" data-t="location">Beijing, China</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="hero-photo">
+        <div class="avatar-wrap">
+          <img src="/avatar.jpg" alt="" onerror="this.remove();document.getElementById('mono').hidden=false">
+          <span class="monogram" id="mono" hidden>XL</span>
+        </div>
+      </div>
+    </header>
 
     <section id="news">
-      <h2>🔥 <span data-t="h.news">Highlights</span></h2>
+      <h2><span data-t="h.news">Highlights</span></h2>
       <ul class="news" id="newsList"></ul>
     </section>
 
     <section id="publications">
-      <h2>📄 <span data-t="h.pubs">Publications</span></h2>
+      <h2><span data-t="h.pubs">Publications</span></h2>
       <p class="pubnote" data-t="pubNote"></p>
       <div id="pubList"></div>
     </section>
 
     <section id="experience">
-      <h2>💻 <span data-t="h.exp">Work Experience</span></h2>
+      <h2><span data-t="h.exp">Work Experience</span></h2>
       <ul class="plainlist" id="expList"></ul>
     </section>
 
     <section id="projects">
-      <h2>📝 <span data-t="h.proj">Selected Projects</span></h2>
+      <h2><span data-t="h.proj">Selected Projects</span></h2>
       <div id="projList"></div>
     </section>
 
     <section id="education">
-      <h2>📖 <span data-t="h.edu">Education</span></h2>
+      <h2><span data-t="h.edu">Education</span></h2>
       <ul class="plainlist" id="eduList"></ul>
     </section>
 
     <section id="skills">
-      <h2>🛠 <span data-t="h.skills">Skills</span></h2>
+      <h2><span data-t="h.skills">Skills</span></h2>
       <div class="skillgrid" id="skillList"></div>
     </section>
   </main>
@@ -323,19 +316,18 @@ const DATA = {
     brand: "刘曦蔓",
     name: "刘曦蔓",
     nameCn: "Ximan Liu",
-    affil: "<strong>京东零售</strong><br>零售领域多模态大模型负责人",
+    affil: "零售领域多模态大模型负责人 · <strong>京东零售</strong>",
     location: "中国 · 北京",
-    cv: "完整简历请邮件索取",
+    cv: "简历（邮件索取）",
     report: "技术报告",
     footer: "个人主页 · 2026.12 更新",
     h: { about: "关于我", news: "亮点", pubs: "论文与技术报告", edu: "教育背景", exp: "工作经历", proj: "代表项目", res: "研究经历", skills: "技能" },
     nav: { about: "关于", pubs: "论文", edu: "教育", exp: "经历", proj: "项目", res: "研究", skills: "技能" },
     pubNote: "* 共同一作　† 项目负责人",
     about: [
-      "我是刘曦蔓，目前在<strong>京东零售</strong>担任零售自研领域多模态大模型负责人，在多模态与计算机视觉领域有 <strong>10 年以上</strong>工作经验。",
-      "在京东，我从 0 到 1 主导<strong>零售领域多模态大模型</strong>的研发与落地，负责数据、训练、评测到服务化的全链路。模型以更小的参数量在电商任务上超过业界旗舰模型，已成为零售 VLM 的主力模型，支撑搜推、内容审核与风控、商家素材、AIGC 生成、本地生活、商品理解等业务。代表工作见<a href=\"#publications\">论文与技术报告</a>：JoyAI-Retail-VL 技术报告、RoadMOPD（ICLR 2027）、OxyEcomBench 与 CoT-Factory。",
-      "此前我在<strong>快手 MMU 多媒体理解部（内容理解中台）</strong>带领团队，主导建设多模态短视频与用户理解体系，并把内容理解能力转化为搜广推核心指标增长；更早在<strong>阿里巴巴 / 斑马网络</strong>、<strong>海康威视</strong>从事视觉感知与视频图像算法。我在<strong>美国西北大学</strong>获得电气工程硕士学位（方向：计算机视觉），本科毕业于<strong>浙江大学竺可桢荣誉学院</strong>。",
-      "欢迎就多模态大模型、领域模型后训练、多模态理解与表征学习等方向交流合作，可通过邮件联系我。"
+      "我在多模态与计算机视觉领域有 <strong>10 年以上</strong>经验，目前在<strong>京东零售</strong>从 0 到 1 主导<strong>零售领域多模态大模型</strong>，负责数据、训练、评测到服务化全链路。模型以更小的参数量在电商任务上超过业界旗舰模型，已成为零售 VLM 主力，支撑搜推、审核风控、商家素材、AIGC、本地生活等业务。代表工作见<a href=\"#publications\">论文与技术报告</a>，包括 JoyAI-Retail-VL 技术报告与 RoadMOPD（ICLR 2027）。",
+      "此前我在<strong>快手 MMU 多媒体理解部</strong>带领团队建设多模态短视频与用户理解体系，更早在<strong>阿里巴巴 / 斑马网络</strong>、<strong>海康威视</strong>从事视觉感知与视频图像算法。硕士毕业于<strong>美国西北大学</strong>（电气工程，计算机视觉方向），本科毕业于<strong>浙江大学竺可桢荣誉学院</strong>。",
+      "欢迎就多模态大模型、领域后训练与多模态理解等方向交流合作。"
     ],
     chips: ["多模态大模型", "电商领域模型", "后训练 · SFT / RL", "多模态理解", "LLM × 推荐", "计算机视觉"],
     news: [
@@ -431,19 +423,18 @@ const DATA = {
     brand: "Ximan Liu",
     name: "Ximan Liu",
     nameCn: "刘曦蔓",
-    affil: "<strong>JD Retail</strong><br>Head of Retail Multimodal Foundation Model",
+    affil: "Head of Retail Multimodal Foundation Model · <strong>JD Retail</strong>",
     location: "Beijing, China",
-    cv: "Full CV on request",
+    cv: "CV (on request)",
     report: "Tech Report",
     footer: "Personal homepage · updated Dec 2026",
     h: { about: "About Me", news: "Highlights", pubs: "Publications & Technical Reports", edu: "Education", exp: "Work Experience", proj: "Selected Projects", res: "Research Experience", skills: "Skills" },
     nav: { about: "About", pubs: "Publications", edu: "Education", exp: "Experience", proj: "Projects", res: "Research", skills: "Skills" },
     pubNote: "* Equal contribution &nbsp; † Project lead",
     about: [
-      "I am Ximan Liu (刘曦蔓), head of the in-house retail-domain multimodal foundation model at <strong>JD Retail</strong>, with <strong>10+ years</strong> of experience in multimodal learning and computer vision.",
-      "At JD I lead the <strong>retail-domain multimodal foundation model</strong> from scratch — data, training, evaluation and serving. With far fewer parameters it outperforms frontier models on e-commerce tasks, and it has become the primary VLM across JD Retail, powering search & recommendation, content moderation and risk control, merchant assets, AIGC generation, local services and product understanding. See <a href=\"#publications\">Publications</a> for representative work: the JoyAI-Retail-VL technical report, RoadMOPD (ICLR 2027), OxyEcomBench and CoT-Factory.",
-      "Previously I led a team at the <strong>MMU Multimedia Understanding Department of Kuaishou</strong>, building a multimodal short-video and user understanding stack and turning it into search / ads / recommendation gains. Earlier I worked on ADAS visual perception at <strong>Alibaba / Banma Network</strong> and on video-surveillance intelligence at <strong>Hikvision</strong>. I received my M.S. in Electrical Engineering (computer vision) from <strong>Northwestern University</strong> and my B.Eng. from the <strong>Chu Kochen Honors College, Zhejiang University</strong>.",
-      "If you are interested in multimodal LLMs, domain post-training, multimodal understanding or representation learning, feel free to reach out by email."
+      "I have <strong>10+ years</strong> of experience in multimodal learning and computer vision. At <strong>JD Retail</strong> I lead the <strong>retail-domain multimodal foundation model</strong> from scratch — data, training, evaluation and serving. With far fewer parameters it outperforms frontier models on e-commerce tasks and has become the primary VLM across JD Retail, powering search & rec, moderation & risk, merchant assets, AIGC and local services. See <a href=\"#publications\">Publications</a> for representative work, including the JoyAI-Retail-VL technical report and RoadMOPD (ICLR 2027).",
+      "Previously I led a team at <strong>Kuaishou MMU</strong> building the multimodal short-video and user understanding stack, and earlier worked on visual perception and video algorithms at <strong>Alibaba / Banma Network</strong> and <strong>Hikvision</strong>. I received my M.S. in Electrical Engineering (computer vision) from <strong>Northwestern University</strong> and my B.Eng. from the <strong>Chu Kochen Honors College, Zhejiang University</strong>.",
+      "Happy to connect on multimodal LLMs, domain post-training and multimodal understanding."
     ],
     chips: ["Multimodal LLM", "E-commerce Domain Model", "Post-training · SFT / RL", "Multimodal Understanding", "LLM × RecSys", "Computer Vision"],
     news: [
@@ -674,8 +665,7 @@ document.getElementById("mailText").textContent = mail;
 document.getElementById("cvLink").href =
   "mailto:" + mail + "?subject=" + encodeURIComponent("Résumé request / 简历索取");
 
-const savedTheme = localStorage.getItem("theme") ||
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const savedTheme = localStorage.getItem("theme") || "light";
 document.documentElement.dataset.theme = savedTheme;
 document.getElementById("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
