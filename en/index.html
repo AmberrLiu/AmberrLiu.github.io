@@ -151,6 +151,9 @@
   .news { list-style: none; padding: 0; margin: 0; font-size: 15px; }
   .news li { padding: 5px 0; color: var(--fg-soft); }
   .news .date { color: var(--fg-faint); font-size: 13.5px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .news li.hl { background: var(--accent-soft); border-radius: 8px; padding: 9px 12px; margin: 2px 0 8px; color: var(--fg); }
+  .news li.hl strong { color: var(--accent); }
+  .news .links a { margin-left: 8px; font-size: 13.5px; white-space: nowrap; }
 
   /* project cards */
   .proj {
@@ -296,10 +299,11 @@ const DATA = {
     ],
     chips: ["多模态大模型", "电商领域模型", "后训练 · SFT / RL", "多模态理解", "LLM × 推荐", "计算机视觉"],
     news: [
-      { date: "2026.12", t: "最新自研模型技术报告发布于 arXiv。", url: "https://arxiv.org/abs/2612.16321", link: "arXiv:2612.16321" },
+      { date: "2026.12", hl: true, t: "🎉 <strong>RoadMOPD 被 ICLR 2027 接收！</strong>这篇论文是京东零售最新发布的 JoyAI-Retail-VL 技术报告的亮点工作之一，也是电商原生多模态方向的一次关键突破。", links: [["RoadMOPD 论文", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL 技术报告", "https://arxiv.org/abs/2612.16321"]] },
+      { date: "2026.12", t: "发布京东零售电商原生多模态大模型 JoyAI-Retail-VL 技术报告。", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
       { date: "2026.11", t: "提出 CoT-Factory 思维链合成技术，为 Agent 轨迹合成缺失的推理过程，论文发布于 arXiv。", url: "https://arxiv.org/abs/2611.37703", link: "arXiv:2611.37703" },
       { date: "2026.11", t: "零售领域多模态大模型 4.0 系列（MoE + 稠密多尺寸）发布，电商评测全面超越业界旗舰模型，已成为零售 VLM 主力模型。" },
-      { date: "2026.10", t: "自研 RoadMOPD 多教师合版技术，解决多业务专家合并时的能力冲突，论文发布于 arXiv，ICLR 在投。", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
+      { date: "2026.10", t: "自研 RoadMOPD 多教师合版技术，解决多业务专家合并时的能力冲突，论文发布于 arXiv。", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
       { date: "2026.05", t: "自研电商评测基准发布于 arXiv，覆盖电商生态多类核心任务。", url: "https://arxiv.org/abs/2605.13173", link: "arXiv:2605.13173" },
       { date: "2025.09", t: "零售领域多模态大模型首个版本在京东 JDD 大会正式对外发布。" },
       { date: "2024.03", t: "作为大模型侧主 R，启动并落地基于 LLM 的跨域用户理解项目，拿到商业化核心指标增长。" },
@@ -316,7 +320,7 @@ const DATA = {
           "负责数据、训练、评测与服务化全链路：中训练 → 多轮 SFT + RL → 在线策略蒸馏；自建覆盖通用、电商领域与实际场景的三层评测体系",
           "电商评测全面超过业界旗舰模型，最小规格即可超过外部对比模型",
           "模型已成为零售 VLM 主力，在搜推、审核风控、商家素材、AIGC、本地生活等多个业务域规模化落地",
-          "相关工作发布技术报告与 3 篇核心技术论文：JoyAI-Retail-VL 技术报告、RoadMOPD（ICLR 在投）、CoT-Factory、电商评测基准"
+          "相关工作发布技术报告与 3 篇核心技术论文：JoyAI-Retail-VL 技术报告、RoadMOPD（ICLR 2027）、CoT-Factory、电商评测基准"
         ] },
       { when: "2021.06 – 2025.01", org: "快手总部，北京", role: "MMU 多媒体理解部（内容理解中台）· 多模态理解算法工程师",
         bullets: [
@@ -384,10 +388,11 @@ const DATA = {
     ],
     chips: ["Multimodal LLM", "E-commerce Domain Model", "Post-training · SFT / RL", "Multimodal Understanding", "LLM × RecSys", "Computer Vision"],
     news: [
-      { date: "Dec 2026", t: "Latest technical report of the retail multimodal foundation model released on arXiv.", url: "https://arxiv.org/abs/2612.16321", link: "arXiv:2612.16321" },
+      { date: "Dec 2026", hl: true, t: "🎉 <strong>RoadMOPD accepted to ICLR 2027!</strong> It is one of the highlight works behind JD Retail's newly released JoyAI-Retail-VL technical report, and a key step for e-commerce-native multimodal models.", links: [["RoadMOPD paper", "https://arxiv.org/abs/2610.13521"], ["JoyAI-Retail-VL tech report", "https://arxiv.org/abs/2612.16321"]] },
+      { date: "Dec 2026", t: "Released the JoyAI-Retail-VL technical report, JD Retail's e-commerce-native multimodal foundation model.", links: [["arXiv:2612.16321", "https://arxiv.org/abs/2612.16321"]] },
       { date: "Nov 2026", t: "Proposed CoT-Factory for synthesizing missing reasoning in agent trajectories; paper on arXiv.", url: "https://arxiv.org/abs/2611.37703", link: "arXiv:2611.37703" },
       { date: "Nov 2026", t: "Released the 4.0 family of the retail multimodal foundation model (MoE + dense sizes), outperforming frontier models on e-commerce evaluation; now the primary VLM at JD Retail." },
-      { date: "Oct 2026", t: "Proposed RoadMOPD for multi-teacher on-policy distillation; paper on arXiv, under review at ICLR.", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
+      { date: "Oct 2026", t: "Proposed RoadMOPD for multi-teacher on-policy distillation; paper on arXiv.", url: "https://arxiv.org/abs/2610.13521", link: "arXiv:2610.13521" },
       { date: "May 2026", t: "Released the e-commerce multimodal evaluation benchmark on arXiv.", url: "https://arxiv.org/abs/2605.13173", link: "arXiv:2605.13173" },
       { date: "Sep 2025", t: "First version of the retail multimodal foundation model publicly launched at JD Discovery (JDD) Conference." },
       { date: "Mar 2024", t: "Kicked off and shipped LLM-based cross-domain user understanding as LLM-side owner, delivering growth in core monetization metrics." },
@@ -404,7 +409,7 @@ const DATA = {
           "Own the full pipeline — data, training, evaluation and serving: mid-training → multi-round SFT + RL → on-policy distillation; built a three-tier evaluation suite spanning general, e-commerce and real-scenario tasks",
           "Outperforms frontier models on e-commerce evaluation; even the smallest size beats external baselines",
           "Became the primary VLM at JD Retail, deployed at scale across search & rec, moderation & risk, merchant assets, AIGC and local services",
-          "Published the JoyAI-Retail-VL technical report and 3 core papers: RoadMOPD (ICLR submission), CoT-Factory, and the e-commerce evaluation benchmark"
+          "Published the JoyAI-Retail-VL technical report and 3 core papers: RoadMOPD (ICLR 2027), CoT-Factory, and the e-commerce evaluation benchmark"
         ] },
       { when: "Jun 2021 – Jan 2025", org: "Kuaishou Headquarters, Beijing", role: "MMU Multimedia Understanding (Content Understanding Platform) · Multimodal Understanding Algorithm Engineer",
         bullets: [
@@ -535,10 +540,13 @@ function render(lang) {
   const news = document.getElementById("newsList");
   news.innerHTML = "";
   d.news.forEach(n => {
-    const link = n.url
-      ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.link || n.url)}</a>`
+    const links = n.links || (n.url ? [[n.link || n.url, n.url]] : []);
+    const linkHtml = links.length
+      ? `<span class="links">${links.map(([label, href]) =>
+          `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join("")}</span>`
       : "";
-    news.append(el("li", null, `<span class="date">${esc(n.date)}</span>${esc(n.t)}${link}`));
+    const text = n.hl ? n.t : esc(n.t);
+    news.append(el("li", n.hl ? "hl" : null, `<span class="date">${esc(n.date)}</span>${text}${linkHtml}`));
   });
 
   renderList(document.getElementById("eduList"), d.education);
